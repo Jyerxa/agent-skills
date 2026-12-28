@@ -55,7 +55,7 @@ partial/envisioned/no-scenario inputs, artifact reproducibility, and standalone
 contract consistency.
 
 The development-only GitHub Actions job runs Chromium against the generated
-portable HTML. [Successful browser run](https://github.com/Jyerxa/agent-skills/actions/runs/37965040839)
+portable HTML. Successful browser run (GitHub Actions run 37965040839)
 recorded 18 behavioral checks in Chromium 153.0.8010.12:
 
 - Initial paused state; Next, Back, Reset, scoped arrow/Home keys

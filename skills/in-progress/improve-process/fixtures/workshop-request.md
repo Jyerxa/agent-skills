@@ -1,7 +1,7 @@
 # Fictional improvement evaluation request
 
 Input: the saved `workshop-bike-intake` revision 1 capture in
-`../../capture-process/fixtures/workshop-process.md`.
+`workshop-process.md`.
 
 The simulated user request for this evaluation was:
 

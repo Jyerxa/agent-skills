@@ -83,7 +83,7 @@ fresh adversarial checks and new capture/renderer regressions verify rejection.
 The workshop model and generated HTML remain byte-for-byte unchanged.
 
 The CI workflow repeats these checks and the viewer's 18 real Chromium checks.
-See the [visualization evaluation](../../visualize-process/fixtures/workshop.VALIDATION.md)
+See the `visualize-process` skill's own workshop evaluation
 for browser coverage and genuine screenshot evidence. Nothing was published,
 deployed, merged, or operationally implemented during this evaluation.
 

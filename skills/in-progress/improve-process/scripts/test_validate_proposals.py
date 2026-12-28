@@ -172,14 +172,13 @@ class ProposalTests(unittest.TestCase):
         capture = skill.parent / 'capture-process'
         if not capture.exists():
             self.skipTest('No sibling installed; this package is standalone.')
-        for name in ('references/process-model-v1.md', 'scripts/validate_model.py'):
+        for name in ('references/process-model-v1.md', 'scripts/validate_model.py',
+                     'fixtures/workshop-process.md'):
             self.assertEqual((skill / name).read_bytes(), (capture / name).read_bytes())
 
-    def test_workshop_artifact_against_the_real_capture(self):
+    def test_workshop_artifact_against_the_bundled_capture(self):
         skill = Path(__file__).resolve().parents[1]
-        source = skill.parent / 'capture-process/fixtures/workshop-process.md'
-        if not source.exists():
-            self.skipTest('Repository-only integration fixture; no sibling needed at runtime.')
+        source = skill / 'fixtures/workshop-process.md'
         artifact = (skill / 'fixtures/workshop-improvements.md').read_text(encoding='utf-8')
         self.assertEqual(validate(artifact, source.read_bytes()), [])
 
