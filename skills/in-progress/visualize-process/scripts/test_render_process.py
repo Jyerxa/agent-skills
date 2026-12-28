@@ -157,14 +157,13 @@ class RendererTests(unittest.TestCase):
         self.assertTrue(all(s['mode']=='guided-reading' for s in data['scenarios'][1:]))
         self.assertNotIn(('action-inspect','action-check-parts'),[(e['from'],e['to']) for e in data['edges']])
         self.assertEqual(len(data['records']),39)
-        canonical=root.parent/'capture-process/fixtures/workshop-process.md'
-        if canonical.exists():self.assertEqual(canonical.read_text(),data['source'])
+        self.assertEqual((root/'fixtures/workshop-process.md').read_text(),data['source'])
 
     def test_standalone_contract_and_validator_stay_identical(self):
         root=Path(__file__).resolve().parents[1]
         capture=root.parent/'capture-process'
         if not capture.exists():self.skipTest('No sibling package installed; renderer remains standalone.')
-        for path in ['references/process-model-v1.md','scripts/validate_model.py']:
+        for path in ['references/process-model-v1.md','scripts/validate_model.py','fixtures/workshop-process.md']:
             self.assertEqual((root/path).read_bytes(),(capture/path).read_bytes())
 
 if __name__=='__main__':unittest.main()

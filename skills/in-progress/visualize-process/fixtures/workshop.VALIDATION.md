@@ -1,23 +1,22 @@
 # Workshop visualization evaluation
 
-This is a derived view of the fictional workshop evaluation material already
-captured in `skills/in-progress/capture-process/fixtures/workshop-process.md`. The canonical
-model was not edited by this skill.
+This is a derived view of the fictional workshop evaluation material captured
+in [`workshop-process.md`](workshop-process.md), a bundled copy of the
+`capture-process` skill's example. The canonical model was not edited by this
+skill.
 
 Baseline: `workshop-bike-intake`, revision 1, EXISTING, draft, reviewable.
 Source SHA-256: `560868aeab1ba9e774cf0db7b91e8359e2de50f517c3ec44152912b1552bf03c`.
 
 ## Reproduce the artifact
 
-From the repository root:
+From this skill's folder:
 
 ```bash
-python3 skills/in-progress/visualize-process/scripts/render_process.py \
-  skills/in-progress/capture-process/fixtures/workshop-process.md \
-  --view skills/in-progress/visualize-process/fixtures/workshop.view.json \
-  --output /tmp/workshop.html
-cmp /tmp/workshop.html skills/in-progress/visualize-process/fixtures/workshop.html
-python3 -m unittest discover -s skills/in-progress/visualize-process/scripts -p 'test_*.py' -v
+python3 scripts/render_process.py fixtures/workshop-process.md \
+  --view fixtures/workshop.view.json --output /tmp/workshop.html
+cmp /tmp/workshop.html fixtures/workshop.html
+python3 -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
 Open `workshop.html` directly; it does not need a server or an internet

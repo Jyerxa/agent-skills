@@ -58,16 +58,16 @@ second business model or a recommendation to handle suspect tools.
 
 ## Structural, package, and cross-contract checks
 
-From the repository root:
+From this skill's folder:
 
 ```bash
-python3 -m unittest discover -s skills/in-progress/capture-process/scripts -p 'test_*.py' -v
-python3 -m unittest discover -s skills/in-progress/visualize-process/scripts -p 'test_*.py' -v
-python3 -m unittest discover -s skills/in-progress/improve-process/scripts -p 'test_*.py' -v
-python3 skills/in-progress/improve-process/scripts/validate_proposals.py \
-  skills/in-progress/improve-process/fixtures/workshop-improvements.md \
-  --baseline skills/in-progress/capture-process/fixtures/workshop-process.md
+python3 -m unittest discover -s scripts -p 'test_*.py' -v
+python3 scripts/validate_proposals.py fixtures/workshop-improvements.md \
+  --baseline fixtures/workshop-process.md
 ```
+
+The evaluation also ran the unit tests of the `capture-process` and
+`visualize-process` skills.
 
 Results: 15 capture, 19 visualization, and 18 improvement tests passed locally;
 all three skill entrypoints passed quick validation. Improvement checks cover
