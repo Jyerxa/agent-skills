@@ -86,6 +86,11 @@ likely this axis is to change: **stated**, **implied**, or **speculative**.
 Speculative forces do not justify patterns. Record them so the rejection log
 can say why.
 
+Then check coverage. Go through the spec's requirements in order, functional
+and non-functional, by number or by section if they are unnumbered. Each one
+must be cited by a force or listed as creating no design force, with a short
+reason. Do not drop a requirement silently because it looks simple.
+
 ### Phase 3: Pattern selection
 
 For each non-speculative force:
@@ -149,6 +154,8 @@ Factory.
 
 Before presenting results, verify:
 
+- [ ] Every requirement in the spec is cited by a force or listed as creating
+      no design force. Check this against the spec, not from memory.
 - [ ] Every selected pattern cites a stated or implied force.
 - [ ] Every force has a decision, even if the decision is "no pattern".
 - [ ] The rejection log covers every candidate considered but not used, and

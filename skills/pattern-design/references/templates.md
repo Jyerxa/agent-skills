@@ -25,6 +25,10 @@ Default path: `docs/design/pattern-design.md`
 |----|-------|---------------|------------|
 | F1 | <one-line pressure on the design> | <quoted line or §ref> | stated / implied / speculative |
 
+**Requirements that create no design force**: <each remaining requirement's
+number or section, with a short reason, for example "FR-9: a plain stored
+field". "None." if every requirement is cited above.>
+
 ## 2. Pattern map
 
 | Force | Decision | Location | Participants |
