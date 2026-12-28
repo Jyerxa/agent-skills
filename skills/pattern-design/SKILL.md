@@ -2,7 +2,7 @@
 name: pattern-design
 description: 'Turn a system design spec or PRD into a disciplined pattern-based design: which patterns to apply, where, and why, plus repo-ready agent instructions that enforce the design. Use when the user wants to design a system with design patterns (GoF or other catalogs), asks "which patterns should I use for this spec", or wants pattern-enforcement rules generated for coding agents. Input: a spec/PRD file path or pasted text.'
 metadata:
-  version: "0.0.2"
+  version: "0.0.3"
   lifecycle: "in-progress"
 ---
 
@@ -11,7 +11,7 @@ metadata:
 Take a design specification or PRD as input and produce two artifacts:
 
 1. **Pattern design document.** Which patterns apply, where, and why, with each decision traced back to the spec.
-2. **Agent instructions.** A repo-ready rules file, wired into the target repo's `CLAUDE.md`, that makes coding agents and humans implement and preserve the pattern design.
+2. **Agent instructions.** A repo-ready rules file, wired into the target repo's agent instructions file (`AGENTS.md` or `CLAUDE.md`), that makes coding agents and humans implement and preserve the pattern design.
 
 This skill's value is discipline, not pattern knowledge. An undisciplined
 pass over a spec produces pattern soup: a Factory for every `new`, a Singleton
@@ -54,12 +54,11 @@ for every service. Every rule below exists to prevent that.
 
 ### Phase 1: Load pattern catalogs
 
-Enumerate every file in `references/catalogs/` (relative to this skill) and
-read each one. Each catalog follows the shared schema in
-`references/catalog-schema.md` and starts with a Signal Index that maps force
-signals to candidate patterns. To add a pattern family (enterprise,
-distributed, concurrency, DDD), add a catalog file. This workflow needs no
-change.
+Enumerate every file in `references/catalogs/` (relative to this skill). In
+each one, read only the introduction and the Signal Index at the top, which
+maps force signals to candidate patterns. Do not read the pattern entries yet.
+Phase 3 reads the entries for the candidates it considers. Each catalog
+follows `references/catalog-schema.md`; read that only to add a catalog.
 
 ### Phase 2: Forces inventory
 
@@ -91,11 +90,13 @@ can say why.
 
 For each non-speculative force:
 
-1. Collect candidates from each catalog's Signal Index.
+1. Collect candidates from each catalog's Signal Index. Match on meaning, not
+   exact wording.
 2. Test the null hypothesis. Write one line describing the plain solution.
    If it works at the spec's stated scale, select no pattern.
-3. Otherwise pick the simplest candidate that resolves the force. Check the
-   catalog entry's **Do not use when** list against the spec.
+3. Otherwise read the full catalog entry for each candidate, found by its
+   `### <Pattern Name>` heading, and pick the simplest one that resolves the
+   force. Check the entry's **Do not use when** list against the spec.
 4. Apply the language idiom check.
 5. Record the decision: the force ID, the pattern (or "none"), a
    one-paragraph rationale, and the rejected candidates with reasons.
@@ -124,9 +125,10 @@ adjust them to the user's repo conventions:
 
 - Design doc: `docs/design/pattern-design.md`
 - Agent instructions: `docs/design/pattern-rules.md`
-- Wire-up: add a short section to the target repo's `CLAUDE.md` that points
-  to the rules file, or an `@docs/design/pattern-rules.md` import if the repo
-  already uses imports. Create `CLAUDE.md` if it is absent.
+- Wire-up: add a short section that points to the rules file to the target
+  repo's agent instructions file. Follow "Wiring into the agent instructions
+  file" in `references/templates.md` to choose between `AGENTS.md` and
+  `CLAUDE.md`.
 
 Each rule in the agent instructions must be:
 
@@ -158,12 +160,3 @@ Before presenting results, verify:
 Present a summary to the user: the pattern map, the two or three most
 consequential decisions with their rationale, and where you wrote the
 artifacts.
-
-## Extending with new catalogs
-
-To add a catalog, add a file to `references/catalogs/` that follows
-`references/catalog-schema.md`, with the Signal Index at the top and then one
-schema-conformant entry per pattern. Candidates for future catalogs include
-enterprise application patterns (PoEAA), distributed-systems patterns,
-concurrency patterns, and DDD tactical patterns. The workflow needs no
-changes, because Phase 1 reads every catalog file.

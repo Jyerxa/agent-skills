@@ -61,12 +61,12 @@ second business model or a recommendation to handle suspect tools.
 From the repository root:
 
 ```bash
-python3 -m unittest discover -s skills/capture-process/scripts -p 'test_*.py' -v
-python3 -m unittest discover -s skills/visualize-process/scripts -p 'test_*.py' -v
-python3 -m unittest discover -s skills/improve-process/scripts -p 'test_*.py' -v
-python3 skills/improve-process/scripts/validate_proposals.py \
-  skills/improve-process/fixtures/workshop-improvements.md \
-  --baseline skills/capture-process/fixtures/workshop-process.md
+python3 -m unittest discover -s skills/in-progress/capture-process/scripts -p 'test_*.py' -v
+python3 -m unittest discover -s skills/in-progress/visualize-process/scripts -p 'test_*.py' -v
+python3 -m unittest discover -s skills/in-progress/improve-process/scripts -p 'test_*.py' -v
+python3 skills/in-progress/improve-process/scripts/validate_proposals.py \
+  skills/in-progress/improve-process/fixtures/workshop-improvements.md \
+  --baseline skills/in-progress/capture-process/fixtures/workshop-process.md
 ```
 
 Results: 15 capture, 19 visualization, and 18 improvement tests passed locally;

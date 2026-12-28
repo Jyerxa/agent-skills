@@ -6,6 +6,10 @@ file there that follows this schema. The workflow enumerates the directory and
 needs no changes. All paths are relative to the skill's own directory,
 wherever it is installed.
 
+Candidates for future catalogs include enterprise application patterns
+(PoEAA), distributed-systems patterns, concurrency patterns, and DDD tactical
+patterns.
+
 ## File layout
 
 ```markdown
@@ -42,6 +46,8 @@ layering, distributed topology, …).
 
 ## Rules for catalog authors
 
+- List every pattern in the Signal Index. The workflow reads an entry only when
+  the index makes it a candidate, so an unlisted pattern is never considered.
 - Phase 3 searches the Signal Index, so phrase signals the way real specs
   phrase them ("supports multiple providers"), not in pattern jargon.
 - **Do not use when** is mandatory for every entry. An entry without honest

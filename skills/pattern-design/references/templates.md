@@ -68,8 +68,8 @@ made. "None." if none.>
 
 ## Template 2: agent instructions (pattern rules)
 
-Default path: `docs/design/pattern-rules.md`, which the target repo's
-`CLAUDE.md` references.
+Default path: `docs/design/pattern-rules.md`, which the target repo's agent
+instructions file references.
 
 Each rule is imperative, scoped to paths, checkable from a diff alone, and
 traceable, citing its design-doc section. Keep rationale in the design doc.
@@ -118,9 +118,17 @@ Before committing changes in this repo, verify:
       pattern-design.md in the same PR with the new decision.
 ```
 
-### Wiring into CLAUDE.md
+### Wiring into the agent instructions file
 
-Append to the target repo's `CLAUDE.md` (create it if absent):
+Choose the file that the repo's agents already read:
+
+- If only one of `AGENTS.md` and `CLAUDE.md` exists, use it.
+- If both exist and one imports or links to the other, use the one that holds
+  the instructions. If they are independent, add the section to both.
+- If neither exists, create `AGENTS.md`. For Claude Code, also create a
+  `CLAUDE.md` that contains only `@AGENTS.md`.
+
+Append:
 
 ```markdown
 ## Pattern architecture
@@ -131,5 +139,5 @@ are binding when writing or reviewing code. Read them before making
 structural changes.
 ```
 
-If the repo already uses `@import` syntax in `CLAUDE.md`, use
-`@docs/design/pattern-rules.md` instead of the prose pointer.
+If you are adding the section to a `CLAUDE.md` that already uses `@import`
+syntax, use `@docs/design/pattern-rules.md` instead of the prose pointer.
