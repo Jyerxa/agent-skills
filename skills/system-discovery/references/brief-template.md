@@ -60,22 +60,34 @@ information crosses those boundaries and who owns it, where known.>
 <Known rules and prohibited outcomes, including their source and consequence.
 Distinguish confirmed rules from candidates that still need a user decision.>
 
-## 8. Constraints and current context
+## 8. Expected change
+
+| What varies or grows | Support | Evidence and frequency | Who decides |
+| --- | --- | --- | --- |
+| <Kinds, sources, or rules that differ now or will be added or revised> | <Committed / Expected / Idea only> | <Agreement, date, past pattern, or "none"; how often> | <Person or group, or unknown> |
+
+<Committed: agreed, scheduled, or already present in several kinds. Expected:
+supported by a past pattern or regular revision. Idea only: no plan or history.
+Say whether new kinds are added or only values are revised. Record what the user
+expects to stay the same. Write "None expected" or "Unknown" instead of leaving
+this empty. Refer to an idea already under "Possible later" instead of repeating it.>
+
+## 9. Constraints and current context
 
 <Existing technical commitments and material operating constraints, with their
 source. Identify observed current behavior separately from intended behavior.
 Record unknown targets explicitly when they matter.>
 
-## 9. Assumptions and open questions
+## 10. Assumptions and open questions
 
 | Assumption or question | Status / source | Consequence for design |
 | --- | --- | --- |
 | <Unconfirmed interpretation or missing decision> | <Proposed / unresolved, and where it arose> | <What depends on settling it; whether discovery must resume first> |
 
-## 10. Design handoff
+## 11. Design handoff
 
 - Module design inputs: <Point to relevant responsibilities, workflows,
-  actors, and external interactions above. Note unresolved ownership.>
+  actors, external interactions, and expected changes above. Note unresolved ownership.>
 - Invariant design inputs: <Point to relevant rules, relationships, and
   lifecycle promises above. Note rules requiring clarification.>
 - Readiness: <Why design can begin, or which fundamental questions remain.>
