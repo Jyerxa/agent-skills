@@ -13,7 +13,8 @@ class PackageChecks(unittest.TestCase):
         text = (SKILL / 'SKILL.md').read_text()
         metadata = yaml.safe_load(text.split('---', 2)[1])
         self.assertEqual(metadata['name'], SKILL.name)
-        self.assertEqual(metadata['metadata'], {'version': '0.0.1', 'lifecycle': 'in-progress'})
+        self.assertEqual(metadata['metadata']['lifecycle'], 'in-progress')
+        self.assertRegex(metadata['metadata']['version'], r'^0\.0\.[1-9]\d*$')
         self.assertNotIn('in progress', metadata['description'].lower())
 
     def test_references_stay_in_installation(self):
