@@ -2,7 +2,7 @@
 name: system-discovery
 description: 'Guide an interview from a rough software idea to a system brief: purpose, users, workflows, responsibilities, business rules, scope, and constraints. Use when the user wants to figure out what a system should do before designing its codebase, or needs an idea clarified for architecture work.'
 metadata:
-  version: "0.0.2"
+  version: "0.0.3"
   lifecycle: "in-progress"
 ---
 
@@ -63,7 +63,20 @@ recommendation on the user's behalf.
 | System responsibilities | What this system handles, what people or external systems handle, and the information exchanged between them. These describe the system's scope, not internal modules. |
 | Business rules | Known conditions that must hold, actions that must be prevented, and why violations matter. Record the rule itself; enforcement mechanisms come later. |
 | Scope | What the first useful version includes, what is explicitly excluded, and which future ideas are tentative. |
+| Expected change | What already comes in several kinds, what gets added or revised regularly, how often, and who decides. Note what the user expects to stay the same when they say so. Design uses this to decide where flexibility is worth its cost. |
 | Constraints | Existing commitments that affect design: integrations, operating environment, data sensitivity, scale, latency, availability, team, or delivery limits. Explore only what is material, and record unknown numbers as unknown. |
+
+Ask about change through evidence, not imagination: "What have you had to add
+or change in the last year or two?" or "Is anything new already agreed?"
+"Might you ever need more kinds?" invites a yes that means nothing. Sort each
+answer by what supports it:
+
+- **Committed:** agreed, scheduled, or already present in several kinds.
+- **Expected:** not agreed, but a past pattern or a regular revision supports it.
+- **Idea only:** someone can imagine it, with no plan or history behind it.
+
+Never raise an item's label because flexibility would be convenient to design.
+"Nothing is expected to change" is a useful answer; record it.
 
 Go deeper where answers have larger consequences. A personal script might
 need one workflow and a few rules. A shared booking service may need
@@ -80,6 +93,8 @@ End the questioning when you can explain, without inventing product decisions:
   workflow, and what lies outside its responsibility.
 - The central domain concepts, known business rules, and consequential
   interactions or constraints.
+- What is expected to change and on what evidence, or that the user expects no
+  change or does not know.
 - What remains uncertain and how those uncertainties could affect design.
 
 This is a readiness check, not a demand to settle every possible requirement.
