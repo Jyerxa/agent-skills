@@ -49,5 +49,26 @@ of answers. The evaluator played the user.
 
 Limits: the evaluator ended both interviews early, 0.0.3 after one question and
 0.0.2 after two, so 0.0.2 might have asked later. The 0.0.3 agent was also told
-the extension answer without asking for it. The briefs were not passed on to a
-design skill.
+the extension answer without asking for it.
+
+### Effect on a later design, 2027-01-02
+
+`pattern-design` 0.0.2 ran once on each of three briefs: the 0.0.2 brief, the
+0.0.3 brief, and a control made from the 0.0.3 brief by removing what the second
+set of answers said about change. The agents did not know it was a comparison.
+
+- **Patterns chosen:** the expected-change information did not add any. The
+  0.0.3 brief and the control led to none; the 0.0.2 brief led to one Facade,
+  which its agent called a close call. Coordinators type in every request, so a
+  plain function covers any number of partners.
+- **What the information added:** only the 0.0.3 design makes the January revision
+  a data edit with its own rule, asks whether current loans keep their old
+  length, and rejects support for other charities by name. It rates partner
+  growth as stated and describes the Adapter to use if requests are read
+  directly. The other two rate reading requests directly as speculative.
+- **Limits:** one run each. Removing text from the control also dropped the
+  unit "weeks" from the loan lengths, so its question about units is an artifact.
+
+This fixture does not test whether the information changes a pattern choice. That
+needs a system that must itself handle each new kind, such as reading every
+partner's format.
