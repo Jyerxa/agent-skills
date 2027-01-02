@@ -1,8 +1,8 @@
 ---
 name: jy-codebase-analysis
-description: 'Deep, evidence-backed analysis of an existing codebase that produces four Markdown artifacts: a business overview and a business-logic catalog (for product managers on brownfield projects, with calculations and formulas recorded as business rules), plus an architecture overview with Mermaid diagrams and a layer-by-layer engineering-patterns report (for architects and developers). An orchestrator surveys the repo, then fans out subagents that read every file line by line. Use when the user wants to understand, document, onboard onto, or reverse-engineer what a codebase does and how it is built. Works in Claude Code, Cursor, Codex, and GitHub Copilot, with a sequential fallback when subagents are unavailable.'
+description: 'Deep, evidence-backed analysis of an existing codebase that produces a business overview, a business-logic catalog (calculations and formulas recorded as business rules), an architecture overview with Mermaid diagrams, and a layer-by-layer engineering-patterns report. Use when the user wants to understand, document, onboard onto, or reverse-engineer what a codebase does and how it is built.'
 metadata:
-  version: "0.0.2"
+  version: "0.0.3"
   lifecycle: "in-progress"
 ---
 
@@ -235,16 +235,7 @@ surprising rules), coverage numbers, and where you wrote the artifacts.
 Mention that `.jy-codebase-analysis/` holds the full audit trail. Suggest
 adding it to `.gitignore` unless they want it committed.
 
-## Reference files
-
-| File | Used in | Purpose |
-|---|---|---|
-| `references/recon.md` | Phase 1 | Survey procedure, skip rules, work-unit partitioning, manifest format |
-| `references/unit-analyst.md` | Phase 2 | Worker brief template and findings-card schema |
-| `references/business-logic-extraction.md` | Phase 2 (workers) | How to find and record rules and calculations |
-| `references/pattern-recognition.md` | Phase 2 (workers), Phase 4 | Evidence-based recognition catalog: GoF, architectural, enterprise, fluent |
-| `references/verification.md` | Phase 4 | Verifier brief and verdict format |
-| `references/templates/*.md` | Phase 5 | Artifact templates |
+## Fixtures
 
 `fixtures/` contains a small codebase with planted issues (`lendwise/`) and an
 answer key for grading a run of this skill. Never give the answer key to the

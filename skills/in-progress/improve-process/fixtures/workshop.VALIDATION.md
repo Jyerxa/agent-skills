@@ -58,16 +58,16 @@ second business model or a recommendation to handle suspect tools.
 
 ## Structural, package, and cross-contract checks
 
-From the repository root:
+From this skill's folder:
 
 ```bash
-python3 -m unittest discover -s skills/capture-process/scripts -p 'test_*.py' -v
-python3 -m unittest discover -s skills/visualize-process/scripts -p 'test_*.py' -v
-python3 -m unittest discover -s skills/improve-process/scripts -p 'test_*.py' -v
-python3 skills/improve-process/scripts/validate_proposals.py \
-  skills/improve-process/fixtures/workshop-improvements.md \
-  --baseline skills/capture-process/fixtures/workshop-process.md
+python3 -m unittest discover -s scripts -p 'test_*.py' -v
+python3 scripts/validate_proposals.py fixtures/workshop-improvements.md \
+  --baseline fixtures/workshop-process.md
 ```
+
+The evaluation also ran the unit tests of the `capture-process` and
+`visualize-process` skills.
 
 Results: 15 capture, 19 visualization, and 18 improvement tests passed locally;
 all three skill entrypoints passed quick validation. Improvement checks cover
@@ -83,7 +83,7 @@ fresh adversarial checks and new capture/renderer regressions verify rejection.
 The workshop model and generated HTML remain byte-for-byte unchanged.
 
 The CI workflow repeats these checks and the viewer's 18 real Chromium checks.
-See the [visualization evaluation](../../visualize-process/fixtures/workshop.VALIDATION.md)
+See the `visualize-process` skill's own workshop evaluation
 for browser coverage and genuine screenshot evidence. Nothing was published,
 deployed, merged, or operationally implemented during this evaluation.
 

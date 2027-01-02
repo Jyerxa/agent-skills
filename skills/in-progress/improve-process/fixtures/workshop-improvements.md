@@ -8,7 +8,7 @@ baseline_revision: 1
 baseline_mode: EXISTING
 baseline_agreement: draft
 baseline_coverage: reviewable
-baseline_locator: ../../capture-process/fixtures/workshop-process.md
+baseline_locator: workshop-process.md
 baseline_sha256: 560868aeab1ba9e774cf0db7b91e8359e2de50f517c3ec44152912b1552bf03c
 ---
 
@@ -24,8 +24,8 @@ No answers are needed today. These are decision aids: no baseline edits, outreac
 - Name: Clarify acceptance authority before changing early repairs
 - Status: needs-evidence
 - Problem: If clearer customer agreement matters, repair before acceptance is a candidate concern; adverse consequences are unestablished.
-- Basis: Meaning and Evidence in [acceptance policy](../../capture-process/fixtures/workshop-process.md#rule-accept-before-repair) describe reported policy, while [early repairs](../../capture-process/fixtures/workshop-process.md#rule-early-repair-practice) describe differing reported practice, without established permission.
-- Affects: [Quote decision](../../capture-process/fixtures/workshop-process.md#action-decide-quote), [repair](../../capture-process/fixtures/workshop-process.md#action-repair), [mechanic](../../capture-process/fixtures/workshop-process.md#actor-mechanic), [job ticket](../../capture-process/fixtures/workshop-process.md#concept-job).
+- Basis: Meaning and Evidence in [acceptance policy](workshop-process.md#rule-accept-before-repair) describe reported policy, while [early repairs](workshop-process.md#rule-early-repair-practice) describe differing reported practice, without established permission.
+- Affects: [Quote decision](workshop-process.md#action-decide-quote), [repair](workshop-process.md#action-repair), [mechanic](workshop-process.md#actor-mechanic), [job ticket](workshop-process.md#concept-job).
 - Diagnosis: The supported finding is a policy/practice mismatch; its cause, prevalence, and effects are unknown.
 - Change: Establish the applicable policy and authority, then consider an acceptance-information cue only if existing information proves hard to find.
 - Alternatives: Leave handling unchanged to avoid extra work while the goal remains unset, or clarify existing instructions without adding a cue.
@@ -39,8 +39,8 @@ No answers are needed today. These are decision aids: no baseline edits, outreac
 - Name: Reconcile notices before changing the handoff
 - Status: needs-evidence
 - Problem: If predictable communication matters, conflicting timing accounts impede choosing a change; they do not prove late or missing notices.
-- Basis: Meaning and Evidence in [immediate notices](../../capture-process/fixtures/workshop-process.md#rule-notify-immediate) and [batched notices](../../capture-process/fixtures/workshop-process.md#rule-notify-batch) preserve separate reported practice claims; [timing](../../capture-process/fixtures/workshop-process.md#q-notification-timing) remains disputed.
-- Affects: [Mark ready](../../capture-process/fixtures/workshop-process.md#action-mark-ready), [notify](../../capture-process/fixtures/workshop-process.md#action-notify), [reception](../../capture-process/fixtures/workshop-process.md#actor-reception), [mechanic](../../capture-process/fixtures/workshop-process.md#actor-mechanic), [ready state](../../capture-process/fixtures/workshop-process.md#state-ready).
+- Basis: Meaning and Evidence in [immediate notices](workshop-process.md#rule-notify-immediate) and [batched notices](workshop-process.md#rule-notify-batch) preserve separate reported practice claims; [timing](workshop-process.md#q-notification-timing) remains disputed.
+- Affects: [Mark ready](workshop-process.md#action-mark-ready), [notify](workshop-process.md#action-notify), [reception](workshop-process.md#actor-reception), [mechanic](workshop-process.md#actor-mechanic), [ready state](workshop-process.md#state-ready).
 - Diagnosis: The account disagrees; differing conditions or a handoff gap are possibilities, not established causes.
 - Change: Reconstruct same-job timing, then consider an existing-record cue distinguishing readiness from notice completion only if a handoff-information gap appears.
 - Alternatives: Keep current handling and its possible useful batching, or clarify intentional variation without changing work; automation remains an unselected idea.

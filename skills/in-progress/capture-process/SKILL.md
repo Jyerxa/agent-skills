@@ -2,7 +2,7 @@
 name: capture-process
 description: 'In progress: Interview a domain practitioner to faithfully capture an existing or envisioned business process: its purpose, language, actors, objects, actions, relationships, lifecycle, and rules. Use to understand business operations, including manual work, before visualization, process improvement, or software design. This skill describes the process; it does not redesign it or prescribe an implementation.'
 metadata:
-  version: "0.0.2"
+  version: "0.0.3"
   lifecycle: "in-progress"
 ---
 
@@ -145,7 +145,7 @@ Before delivery:
 - Preserve practice/policy differences, conflicting sources, and unverified
   interpretations. ENVISIONED facts must remain intended behavior.
 - Check record IDs and references. If Python is available, run
-  `python scripts/validate_model.py <process.md>` relative to this skill.
+  `python3 <skill-dir>/scripts/validate_model.py <process.md>`.
   This checks structure, not truth; still perform the evidence review.
 
 Present the saved model with its important gaps and ask one accuracy check:
